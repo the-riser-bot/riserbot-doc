@@ -83,7 +83,7 @@ Setting keys are dotted names such as `pomodoro.focus`, plus `locale`. Secrets a
 | `config.set` | ui → riserbotd | `values`: `{key: value}` to change. Validated and saved to `/etc/riserbot/config.json`; the answer is `config.changed`, or `error{bad_args}`. |
 | `config.reset` | ui → riserbotd | Restore the defaults, then send `config.snapshot`. Secrets are kept. |
 
-Some keys are enumerations: `locale` is `zh_TW`, `zh_CN` or `en`; `system.lockAfter` is `0, 30, 60, 120, 180, 300` (seconds, 0 = off); `system.timezone` is a fixed list of IANA zones; `appearance.clockFont` is `system`, `lcd`, `pixel`, `aldrich` or `bungee`. An unknown key is answered with `error{bad_args}`.
+Some keys are enumerations: `locale` is `en` (default), `zh_CN` or `zh_TW`; `system.lockAfter` is `0, 30, 60, 120, 180, 300` (seconds, 0 = off); `system.timezone` is a fixed list of IANA zones; `appearance.clockFont` is `system`, `lcd`, `pixel`, `aldrich` or `bungee`; `home.panel` (the card under the clock on Home) is `calendar` (default) or `todo`. An unknown key is answered with `error{bad_args}`.
 
 ### Network (Wi-Fi)
 

@@ -83,7 +83,7 @@ sequenceDiagram
 | `config.set` | ui → riserbotd | `values`：要改的 `{鍵: 值}`。驗證後寫入 `/etc/riserbot/config.json`，回 `config.changed`，不合法則回 `error{bad_args}`。 |
 | `config.reset` | ui → riserbotd | 還原預設值，再送 `config.snapshot`。機密保留。 |
 
-部分鍵是列舉：`locale` 為 `zh_TW`、`zh_CN`、`en`；`system.lockAfter` 為 `0, 30, 60, 120, 180, 300`（秒，0 = 關閉）；`system.timezone` 是固定的 IANA 時區清單；`appearance.clockFont` 為 `system`、`lcd`、`pixel`、`aldrich`、`bungee`。不認得的鍵回 `error{bad_args}`。
+部分鍵是列舉：`locale` 為 `en`（預設）、`zh_CN`、`zh_TW`；`system.lockAfter` 為 `0, 30, 60, 120, 180, 300`（秒，0 = 關閉）；`system.timezone` 是固定的 IANA 時區清單；`appearance.clockFont` 為 `system`、`lcd`、`pixel`、`aldrich`、`bungee`；`home.panel`（首頁時鐘下方的卡片）為 `calendar`（預設）或 `todo`。不認得的鍵回 `error{bad_args}`。
 
 ### 網路（Wi-Fi）
 

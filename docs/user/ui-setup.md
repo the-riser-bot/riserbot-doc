@@ -5,7 +5,7 @@
 | Gesture | Effect |
 |---|---|
 | Swipe left / right | Switch top-level pages: Home, PC, Apps, Modules, Others (wraps around) |
-| Swipe down from the top edge | Open the quick panel (backlight, volume, tiles). Works on Home and on full-screen views |
+| Swipe down from the top edge | Open the quick panel (backlight, now-playing controls, volume, tiles). Works on Home and on full-screen views |
 | Swipe up on the quick panel, or tap outside it | Close the quick panel |
 | Swipe up from the bottom edge (Home) | Open the page dock (jump straight to any of the five pages; tap outside to close) |
 | Back arrow | Leave a full-screen view (weather, calendar, todo, settings…) |
@@ -21,6 +21,8 @@
 ### Quick panel
 
 ![Swipe down from the top edge to open the quick panel](../assets/gesture-quick.gif){ width="800" }
+
+While the PC is playing something, the panel has a small player (title, artist, previous / play-pause / next); see [Music control](#music-control).
 
 ## Settings
 
@@ -52,13 +54,13 @@ Minutes before an event to remind.
 
 ### Appearance
 
-Theme and accent colour, applied immediately.
+Theme and accent colour, applied immediately. **Home card** chooses what the card under the clock on Home shows: **Calendar** (next events, the default) or **Todo** (unfinished todos from the desktop app). It switches immediately and is remembered after a reboot.
 
 ![Settings: Appearance](../assets/ui-settings-appearance.png){ width="800" }
 
 ### System
 
-Backlight, night dimming, language (zh-TW / zh-CN / English), reset.
+Backlight, night dimming, language (English / zh-CN / zh-TW), reset.
 
 ![Settings: System](../assets/ui-settings-system.png){ width="800" }
 
@@ -103,4 +105,4 @@ Data comes from [Open-Meteo](https://open-meteo.com/) (free, non-commercial, CC 
 
 ## Language
 
-**Settings → System → Language**; it takes effect immediately, no reboot.
+**Settings → System → Language** (English, Simplified Chinese, Traditional Chinese); it takes effect immediately, no reboot. English is the default until you choose one.

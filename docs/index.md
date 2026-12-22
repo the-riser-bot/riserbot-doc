@@ -33,11 +33,11 @@ Models and items tested on real hardware.
 | Weather | Open-Meteo: current, hourly, 6-day forecast, air quality |
 | PC control | Shutdown / sleep / restart, volume, microphone, brightness, hotkeys (executed by CatToolbox) |
 | Calendar | CatToolbox fetches Google Calendar / Outlook / CalDAV and pushes it to the Pi; reminders before events |
-| Todo | Unfinished todos from the desktop app, shown read-only on the Others page |
+| Todo | Unfinished todos from the desktop app, shown read-only on the Others page; the Home card can show them instead of the calendar |
 | Pomodoro | Focus / break cycles with adjustable times |
 | PC status | CPU / GPU / RAM / disk / network |
 | Quick launch | Tap on the Pi to open an app on the PC |
-| Wi-Fi, language | Set on the touch screen; Traditional Chinese / Simplified Chinese / English |
+| Wi-Fi, language | Set on the touch screen; English / Simplified Chinese / Traditional Chinese |
 | Expansion modules, PCIe power-on | Planned; currently UI mock-ups only or not implemented |
 
 ## Projects
