@@ -15,7 +15,7 @@
 2. 按 **Select target**，選你的 SD 卡（注意容量，避免選錯磁碟）。
 3. 按 **Flash!**，等寫入與驗證完成。
 
-![balenaEtcher 主畫面](../assets/etcher-main.png){ width="520" }
+![balenaEtcher 主畫面](../assets/etcher-main.png){ width="800" }
 
 **Linux**
 
@@ -27,13 +27,11 @@ xzcat riserbot-os-<date>-<commit>.img.xz | sudo dd of=/dev/sdX bs=4M status=prog
 
 在觸控螢幕 **設定 → 網路**，選 SSID 並輸入密碼。
 
-![設定：網路](../assets/ui-settings-network-zh_TW.png){ width="420" }
+![設定：網路](../assets/ui-settings-network-zh_TW.png){ width="800" }
 
 選好網路後會跳出螢幕鍵盤輸入密碼（8～63 個字元；按 **Show** 可顯示輸入的內容）。
 
-![Wi-Fi 密碼與螢幕鍵盤](../assets/ui-wifi-keyboard-zh_TW.png){ width="420" }
-
-截圖來自電腦上的 mock 後端（Wi-Fi 清單為範例資料）。
+![Wi-Fi 密碼與螢幕鍵盤](../assets/ui-wifi-keyboard-zh_TW.png){ width="800" }
 
 ## 3. 網頁控制台（8080）
 

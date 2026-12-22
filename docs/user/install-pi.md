@@ -15,7 +15,7 @@ Get `riserbot-os-<date>-<commit>.img.xz` from [riserbot-os Releases](https://git
 2. Click **Select target** and pick your SD card (check the size so you do not wipe the wrong drive).
 3. Click **Flash!** and wait for the write and verification to finish.
 
-![balenaEtcher main window](../assets/etcher-main.png){ width="520" }
+![balenaEtcher main window](../assets/etcher-main.png){ width="800" }
 
 **Linux**
 
@@ -27,13 +27,11 @@ xzcat riserbot-os-<date>-<commit>.img.xz | sudo dd of=/dev/sdX bs=4M status=prog
 
 On the touch screen: **Settings → Network**, pick the SSID and enter the password.
 
-![Settings: Network](../assets/ui-settings-network.png){ width="420" }
+![Settings: Network](../assets/ui-settings-network.png){ width="800" }
 
 After you pick the network, an on-screen keyboard opens for the password (8 to 63 characters; **Show** reveals what you typed).
 
-![Wi-Fi password and on-screen keyboard](../assets/ui-wifi-keyboard.png){ width="420" }
-
-The screenshots come from the PC mock backend (the Wi-Fi list is sample data).
+![Wi-Fi password and on-screen keyboard](../assets/ui-wifi-keyboard.png){ width="800" }
 
 ## 3. Web console (port 8080)
 
