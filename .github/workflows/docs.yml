@@ -1,0 +1,63 @@
+name: docs
+
+# 推到 main／master 時建置並發佈到 GitHub Pages；PR 只建置檢查（--strict，有壞連結就失敗）。
+# 每週也會重建一次，讓「更新歷史」跟上 riserbot-os 的新發行說明。
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 「更新歷史」由 riserbot-os 的 release-notes 產生（scripts/gen_changelog.py）
+      - uses: actions/checkout@v4
+        with:
+          repository: the-riser-bot/riserbot-os
+          path: riserbot-os
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Build
+        run: mkdocs build --strict
+        env:
+          RISERBOT_OS_DIR: ${{ github.workspace }}/riserbot-os
+
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

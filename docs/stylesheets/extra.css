@@ -1,0 +1,55 @@
+/* readthedocs 主題的小調整 */
+.wy-nav-content { max-width: 1000px; }
+.wy-side-nav-search > a { color: #fcfcfc; }
+.rst-content img { max-width: 100%; height: auto; }
+.rst-content pre.mermaid { background: none; border: 0; text-align: center; overflow-x: auto; }
+.rst-content table.docutils, .rst-content table { width: auto; }
+/* 側欄 logo 縮小並置中（主題預設會撐滿寬度） */
+.wy-side-nav-search img.logo, .wy-side-nav-search > a img, .wy-side-nav-search img {
+  width: 96px !important; height: auto !important; max-width: 96px !important;
+  margin: 0 auto .5rem !important; padding: 0 !important; display: block; background: none !important; border-radius: 0 !important;
+}
+/* 側欄的語言切換 */
+.lang-switch { margin-top: .6rem; text-align: center; font-size: 85%; }
+.lang-switch a { color: #fcfcfc; opacity: .75; margin: 0 .35rem; }
+.lang-switch a.current { opacity: 1; font-weight: bold; }
+.lang-switch a:hover { opacity: 1; }
+
+/* 底部固定列：repo 名稱不換行，上一頁／下一頁不被擠掉 */
+.rst-versions .rst-current-version { display: flex; align-items: center; justify-content: space-between; gap: .5rem; white-space: nowrap; overflow: hidden; padding: 8px 12px; }
+.rst-versions .rst-current-version a, .rst-versions .rst-current-version span { white-space: nowrap; }
+.rst-versions .rst-current-version .fa-github, .rst-versions .rst-current-version .fa-code-fork { margin-right: .3rem; }
+.rst-versions .rst-current-version .rst-other-versions-link, .rst-versions .rst-current-version > a:last-child { margin-left: auto; }
+
+/* 語言切換改成明顯的按鈕列 */
+.lang-switch { display: flex; justify-content: center; gap: .4rem; margin: .7rem .8rem 0; font-size: 90%; }
+.lang-switch a { flex: 1; text-align: center; margin: 0; padding: .25rem .2rem; border: 1px solid rgba(255,255,255,.45); border-radius: 4px; opacity: 1; color: #fff; }
+.lang-switch a.current { background: #fff; color: #2980b9; font-weight: bold; border-color: #fff; }
+.lang-switch a:hover:not(.current) { background: rgba(255,255,255,.18); }
+
+
+/* 亮色內容區 + 全黑側欄 */
+.wy-nav-side, .wy-side-nav-search, .wy-nav-top { background: #000; }
+.wy-side-nav-search { border-bottom: 1px solid #222; }
+.wy-menu-vertical li.current, .wy-menu-vertical li.current > a { background: #111; color: #ddd; }
+.wy-menu-vertical li.current a { border-right: 0; color: #bbb; }
+.wy-menu-vertical li.toctree-l1.current > a { background: #1a1a1a; border-color: #2a2a2a; }
+.wy-menu-vertical li.toctree-l2.current > a, .wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a { background: #0c0c0c; }
+.wy-menu-vertical a:hover { background: #222; }
+.wy-menu-vertical header, .wy-menu-vertical p.caption { color: #8ab4ff; }
+.wy-side-nav-search input[type=text] { border-color: #333; }
+.rst-versions { background: #000; }
+.rst-versions .rst-current-version { background: #000; border-top: 1px solid #222; }
+.lang-switch a.current { color: #000; }
+
+/* 首頁四張卡片 */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+.cards .card { border: 1px solid #ddd; border-radius: 6px; padding: .9rem 1.1rem; background: #fafafa; }
+.cards .card:hover { border-color: #2980b9; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.cards .card p { margin: 0 0 .3rem; }
+.cards .card .t { font-weight: bold; font-size: 110%; }
+
+/* 語言下拉選單 */
+.lang-switch { display: block; margin: .7rem 1rem 0; }
+.lang-switch select { width: 100%; padding: .35rem .5rem; font-size: 90%; color: #fff; background: #111; border: 1px solid #444; border-radius: 4px; cursor: pointer; }
+.lang-switch select:hover, .lang-switch select:focus { border-color: #8ab4ff; outline: none; }

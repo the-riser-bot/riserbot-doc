@@ -1,0 +1,127 @@
+site_name: RiserBot 文件
+site_description: RiserBot（Raspberry Pi 螢幕增高架桌面助手）的使用者、開發者與貢獻者文件
+site_url: https://the-riser-bot.github.io/riserbot-doc/
+repo_url: https://github.com/the-riser-bot/riserbot-doc
+repo_name: GitHub
+edit_uri: ""
+copyright: RiserBot contributors
+
+theme:
+  name: readthedocs
+  custom_dir: overrides
+  logo: assets/logo-dark.svg
+  navigation_depth: 3
+  collapse_navigation: false
+  titles_only: false
+  sticky_navigation: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - path: javascripts/mermaid-init.js
+    type: module
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify { kwds: { case: lower } }
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+hooks:
+  - scripts/gen_changelog.py
+  - scripts/gen_zh_cn.py
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: zh_TW
+          name: 繁體中文
+          build: true
+          nav_translations:
+            Home: 首頁
+            Users: 使用者
+            Quick start: 快速上手
+            Install and set up the Raspberry Pi: 安裝與設定樹莓派
+            Set up the RiserBot UI: 設定 RiserBot 介面
+            Connect your PC (CatToolbox): 連接電腦（CatToolbox）
+            Troubleshooting: 疑難排解
+            Changelog: 更新歷史
+            Developers: 開發者
+            Architecture: 系統架構
+            Install and setup: 安裝與設定
+            Get the source: 取得程式碼
+            Build: 編譯
+            Debug: 除錯
+            Protocol: 通訊協定
+            Frontend (Slint): 前端開發（Slint）
+            OS image (riserbot-os): 作業系統映像（riserbot-os）
+            Contribute: 貢獻
+            Coding style: 程式碼風格
+            Working with AI: 與 AI 協作
+        - locale: zh_CN
+          name: 简体中文
+          build: true
+          nav_translations:
+            Home: 首页
+            Users: 用户
+            Quick start: 快速上手
+            Install and set up the Raspberry Pi: 安装与设置树莓派
+            Set up the RiserBot UI: 设置 RiserBot 界面
+            Connect your PC (CatToolbox): 连接电脑（CatToolbox）
+            Troubleshooting: 疑难排解
+            Changelog: 更新历史
+            Developers: 开发者
+            Architecture: 系统架构
+            Install and setup: 安装与设置
+            Get the source: 获取代码
+            Build: 编译
+            Debug: 调试
+            Protocol: 通信协议
+            Frontend (Slint): 前端开发（Slint）
+            OS image (riserbot-os): 操作系统映像（riserbot-os）
+            Contribute: 贡献
+            Coding style: 代码风格
+            Working with AI: 与 AI 协作
+
+nav:
+  - Home: index.md
+  - Users:
+      - user/index.md
+      - Quick start: user/quickstart.md
+      - Install and set up the Raspberry Pi: user/install-pi.md
+      - Set up the RiserBot UI: user/ui-setup.md
+      - Connect your PC (CatToolbox): user/desktop.md
+      - Troubleshooting: user/troubleshooting.md
+  - Changelog: changelog.md
+  - Developers:
+      - dev/index.md
+      - Architecture: dev/architecture.md
+      - Install and setup: dev/setup.md
+      - Get the source: dev/get-source.md
+      - Build: dev/build.md
+      - Debug: dev/debug.md
+      - Protocol: dev/protocol.md
+      - Frontend (Slint): dev/frontend.md
+      - OS image (riserbot-os): dev/os.md
+  - Contribute:
+      - contribute/index.md
+      - Coding style: contribute/coding-style.md
+      - Working with AI: contribute/ai.md

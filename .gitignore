@@ -1,0 +1,8 @@
+site/
+.venv/
+__pycache__/
+docs/changelog.md
+docs/changelog.zh_TW.md
+docs/**/*.zh_CN.md
+docs/*.zh_CN.md
+.claude/
