@@ -64,6 +64,61 @@ dtoverlay=vc4-kms-dsi-7inch,dsi0
 
 改完重新開機。不需要改 `cmdline.txt`，也不用設觸控旋轉。
 
+如果是 CM4 搭配 Waveshare CM4-to-Pi4-Adapter，請改照[下一節](#cm4-搭配-waveshare-cm4-to-pi4-adapter)設定。
+
+## CM4 搭配 Waveshare CM4-to-Pi4-Adapter
+
+CM4 核心模組裝在 [Waveshare CM4-to-Pi4-Adapter](https://www.waveshare.com/wiki/CM4-to-Pi4-Adapter) 轉接板上時，光靠自動偵測不夠：除了安裝 Waveshare 的 DSI 驅動檔（`dt-blob.bin`），還要設定 `config.txt`。螢幕接在轉接板背面標示 **DISPLAY** 的接口（DSI1）。
+
+### 排線接法
+
+轉接板端接 **DISPLAY** 接口，照片中排線的藍色補強片朝外（看得到藍色）：
+
+![CM4-to-Pi4-Adapter 背面的 DISPLAY 接口與排線](../assets/cm4-adapter-dsi-board.jpg){ width="800" }
+
+螢幕端接法如下，從這一面看不到藍色補強片：
+
+![螢幕背面的 DSI 接口與排線](../assets/cm4-adapter-dsi-screen.jpg){ width="800" }
+
+### 1. 放入 `dt-blob.bin`
+
+在 Linux 電腦上編譯（需要 `dtc`，套件名稱是 `device-tree-compiler`）：
+
+```bash
+wget https://files.waveshare.com/upload/7/75/CM4_dt_blob_Source.zip
+unzip -o CM4_dt_blob_Source.zip -d CM4_dt_blob_Source
+cd CM4_dt_blob_Source
+dtc -I dts -O dtb -o dt-blob.bin dt-blob-disp1-double_cam.dts
+```
+
+把產生的 `dt-blob.bin` 複製到 SD 卡或 eMMC 開機分割區的根目錄，和 `config.txt` 放在一起。
+
+### 2. 修改 `config.txt`
+
+加入以下內容，**只啟用符合你螢幕的那一行 `dtoverlay`**，其餘維持註解。如果檔案裡原本有 `display_auto_detect=1`，改成 `0`。
+
+```ini
+display_auto_detect=0
+
+# 依螢幕型號擇一，取消該行註解
+# Waveshare 5" (800x480)
+dtoverlay=vc4-kms-dsi
+
+# Waveshare 7" (800x480) / Raspberry Pi 7" Touch Display
+#dtoverlay=vc4-kms-dsi-7inch
+
+# Waveshare 7" (1024x600)
+#dtoverlay=vc4-kms-dsi-waveshare-panel,7_0_inchC
+
+# Raspberry Pi 7" Touch Display Gen 2
+#dtoverlay=vc4-kms-dsi-ili9881-7inch
+```
+
+存檔後完全斷電，再重新開機。
+
+!!! warning
+    插拔 DSI 排線前請先斷電。
+
 ## 相容清單
 
 | 型號 | 狀態 |
